@@ -1,220 +1,305 @@
-# FlowTrack
 
-FlowTrack is a full-stack Kanban project management app built with Django REST Framework and React. It supports organization onboarding, role-based workspace access, project and task management, drag-and-drop task movement, profile pictures, and team member assignment.
+# FlowTrack – Project Management & Team Collaboration
 
-## Views
+FlowTrack is a full-stack Kanban-based project management application designed to help teams organize projects, manage tasks, collaborate efficiently, and track work progress through an interactive dashboard.
 
-The frontend has these routed views:
-
-1. `/` - Public landing page.
-2. `/create-organization` - Organization Owner onboarding flow.
-3. `/login` - Login view for existing users.
-4. `/signup` - Normal member account signup.
-5. `/pending-invite` - Waiting state for users without organization membership.
-6. `/board` - Main Kanban board.
-
-The main board view changes by role:
-
-- Organization Owner: can manage organization members, projects, project details, manager/member roles, and tasks.
-- Manager: can manage tasks for accessible projects.
-- Member: can view the board and move only tasks assigned to them.
-
-Django `is_staff` and `is_superuser` accounts are platform administrators for Django Admin only. They are separate from Organization Owner accounts.
-
-## Application Screenshots
-
-The screenshots below show the current FlowTrack workflow from public entry to organization ownership, member assignment, project planning, and role-specific boards.
-
-### Landing Page
-
-![FlowTrack landing page](screenshots/landing_page.png)
-
-The landing page introduces FlowTrack with a Kanban preview, role-focused navigation, and clear entry points for signing in, member access, or opening the board when already authenticated.
-
-### Organization Owner Onboarding
-
-![Create organization owner account](screenshots/organization_page.png)
-
-The first onboarding step creates the personal account for the future Organization Owner. This keeps product ownership separate from Django platform administration.
-
-![Create organization details](screenshots/create_organization_page.png)
-
-The second onboarding step collects organization details. Submitting this form creates the organization and assigns the signed-in user the Organization Owner role.
-
-### Owner Dashboard
-
-![Organization Owner dashboard](screenshots/owner_dashboard.png)
-
-The Organization Owner dashboard shows the owner role badge, project selector, organization-level actions, board metrics, and Kanban columns with assigned work.
-
-### Organization Members
-
-![Add organization member by email](screenshots/add_user_by_email.png)
-
-Owners can add existing users by email and choose whether they join as a Manager or Member. The owner role is protected from removal or accidental demotion.
-
-### Project Creation
-
-![Create project with member picker](screenshots/create_project.png)
-
-Project creation includes project details, deadline, member selection, and per-project Manager/Member assignment. The Organization Owner is automatically included as a project manager so tasks always have an available assignee.
-
-### Task Management
-
-![Task management modal](screenshots/task_management.png)
-
-Task management lists each task with status, priority, due date, and assignee. Owners and Managers can create, edit, and delete tasks according to backend permissions.
-
-### Manager Dashboard
-
-![Manager dashboard](screenshots/manager_dashboard.png)
-
-Managers can view the board, manage permitted tasks, and work across their accessible projects without seeing owner-only organization controls.
-
-### Member Dashboard
-
-![Member dashboard](screenshots/member_dashboard.png)
-
-Members see their accessible project board and assigned tasks. The UI reflects reduced permissions, and backend checks prevent owner-only or manager-only actions.
+The application provides role-based access for Organization Owners, Managers, and Members, allowing each user to access features according to their responsibilities.
 
 ## Features
 
-- Token-based signup and login.
-- Custom user accounts with email login, username, profile picture, and skills.
-- Organization creation flow where the creator becomes Organization Owner.
-- Existing users can be added to an organization by email as Manager or Member.
-- Role-aware board experience for owners, managers, and members.
-- Project creation, editing, deletion, and detail review.
-- Organization member management with owner, manager, and member roles.
-- One-organization-per-user membership rule enforced by the backend.
-- Task creation, editing, deletion, assignment, due dates, priorities, and statuses.
-- Four Kanban statuses: To Do, In Progress, Review, Done.
-- Drag-and-drop task movement with optimistic UI updates.
-- Member-level protection so regular members can move only assigned tasks.
-- Project selector for Organization Owners.
-- Board metrics for total tasks, in-progress tasks, review tasks, and completion rate.
-- Loading, empty, and error states.
-- Responsive UI for desktop, tablet, and mobile screens.
-- REST API helpers for projects, tasks, user role lookup, and Kanban data.
+- User registration and token-based authentication.
+- Organization creation and workspace management.
+- Role-based access control (Owner, Manager, and Member).
+- Project creation, editing, and deletion.
+- Organization member management.
+- Task creation, editing, deletion, and assignment.
+- Drag-and-drop Kanban task management.
+- Task priorities, deadlines, and status tracking.
+- Profile pictures and user skills.
+- Project-based team assignment.
+- Dashboard metrics and task progress tracking.
+- Responsive interface for desktop, tablet, and mobile.
 
-## Tech Stack
+## User Roles
 
-Backend:
+| Role | Responsibilities |
+|---|---|
+| Organization Owner | Manages organization members, projects, roles, and tasks. |
+| Manager | Manages tasks and projects they have access to. |
+| Member | Views assigned work and updates the status of assigned tasks. |
 
-- Django 5.2.3
-- Django REST Framework
-- SQLite for local development
-- Django token authentication
-- django-cors-headers
-- Pillow for profile image support
+## Kanban Workflow
 
-Frontend:
+Tasks move through four stages:
 
+1. To Do
+2. In Progress
+3. Review
+4. Done
+
+The drag-and-drop interface makes it easy to track task progress.
+
+## Application Screenshots
+
+### Landing Page
+
+![FlowTrack Landing Page](screenshots/landing_page.png)
+
+### Organization Creation
+
+![Organization Creation](screenshots/organization_page.png)
+
+![Create Organization Details](screenshots/create_organization_page.png)
+
+### Owner Dashboard
+
+![Owner Dashboard](screenshots/owner_dashboard.png)
+
+### Organization Member Management
+
+![Add Organization Member](screenshots/add_user_by_email.png)
+
+### Project Creation
+
+![Create Project](screenshots/create_project.png)
+
+### Task Management
+
+![Task Management](screenshots/task_management.png)
+
+### Manager Dashboard
+
+![Manager Dashboard](screenshots/manager_dashboard.png)
+
+### Member Dashboard
+
+![Member Dashboard](screenshots/member_dashboard.png)
+
+## Technology Stack
+
+### Frontend
 - React 19
+- JavaScript
 - Vite
 - React Router
 - @hello-pangea/dnd
-- Custom CSS design system
+- CSS
+
+### Backend
+- Python 3.14
+- Django 5.2
+- Django REST Framework
+- Django Token Authentication
+- django-cors-headers
+- Pillow
+
+### Database
+- SQLite (local development)
+
+### Tools
+- Visual Studio Code
+- Git and GitHub
+- npm
 
 ## Project Structure
 
 ```text
 FlowTrack/
+│
 ├── Backend/
 │   └── flowtrack/
-│       ├── flowtrack/          # Django project settings
-│       ├── kanbanboard/        # Models, serializers, views, URLs, permissions
-│       ├── db.sqlite3          # Local development database
+│       ├── flowtrack/
+│       ├── kanbanboard/
+│       ├── db.sqlite3
 │       └── manage.py
-├── api/
-│   └── index.py                # Deployment entrypoint
+│
 ├── frontend/
+│   ├── public/
 │   ├── src/
-│   │   ├── assets/             # Logo and avatar assets
-│   │   ├── components/         # Task, project, and modal components
-│   │   ├── layouts/            # Header and board layout
-│   │   ├── pages/              # Landing, onboarding, board, login, signup
-│   │   └── utils/api.js        # Frontend API helper methods
-│   └── package.json
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   └── utils/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── api/
+├── screenshots/
 └── README.md
 ```
 
 ## Getting Started
 
-### Backend
+Follow these steps to run FlowTrack locally on Windows.
 
-```bash
+### Prerequisites
+
+Make sure you have installed:
+
+- Python 3.14
+- Node.js
+- npm
+- Git
+
+### 1. Clone the Repository
+
+```powershell
+git clone https://github.com/ananyarastogi0989/FlowTrack-Project.git
+cd FlowTrack-Project
+```
+
+### 2. Backend Setup
+
+Navigate to the backend directory:
+
+```powershell
 cd Backend/flowtrack
+```
+
+Create a virtual environment:
+
+```powershell
 python -m venv venv
-source venv/bin/activate
+```
+
+Activate the environment:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```powershell
 pip install -r requirements.txt
+```
+
+Apply database migrations:
+
+```powershell
 python manage.py migrate
+```
+
+Start the Django development server:
+
+```powershell
 python manage.py runserver
 ```
 
-The backend runs at `http://localhost:8000`.
+Backend URL:
 
-### Frontend
+http://127.0.0.1:8000/
 
-```bash
+### 3. Frontend Setup
+
+Open a second terminal and navigate to the frontend directory:
+
+```powershell
 cd frontend
+```
+
+Install dependencies:
+
+```powershell
 npm install
-printf "VITE_API_BASE_URL=http://localhost:8000\n" > .env
+```
+
+Create the environment configuration:
+
+```powershell
+Set-Content .env "VITE_API_BASE_URL=http://localhost:8000"
+```
+
+Start the frontend development server:
+
+```powershell
 npm run dev
 ```
 
-The frontend runs at `http://localhost:5173`.
+Frontend URL:
+
+http://localhost:5173/
 
 ## API Endpoints
 
-Authentication:
+### Authentication
 
-- `POST /signup/`
-- `POST /login/`
+| Method | Endpoint |
+|---|---|
+| POST | /signup/ |
+| POST | /login/ |
 
-Organization:
+### Organization
 
-- `GET /organization/`
-- `POST /organization/`
-- `GET /organization/members/`
-- `POST /organization/members/`
-- `PATCH /organization/members/{id}/`
-- `DELETE /organization/members/{id}/`
+| Method | Endpoint |
+|---|---|
+| GET | /organization/ |
+| POST | /organization/ |
+| GET | /organization/members/ |
+| POST | /organization/members/ |
+| PATCH | /organization/members/{id}/ |
+| DELETE | /organization/members/{id}/ |
 
-Projects:
+### Projects
 
-- `GET /projects/`
-- `POST /projects/`
-- `GET /projects/{id}/`
-- `PUT /projects/{id}/`
-- `DELETE /projects/{id}/`
+| Method | Endpoint |
+|---|---|
+| GET | /projects/ |
+| POST | /projects/ |
+| GET | /projects/{id}/ |
+| PUT | /projects/{id}/ |
+| DELETE | /projects/{id}/ |
 
-Tasks:
+### Tasks
 
-- `GET /tasks/`
-- `POST /tasks/`
-- `GET /tasks/{id}/`
-- `PUT /tasks/{id}/`
-- `DELETE /tasks/{id}/`
+| Method | Endpoint |
+|---|---|
+| GET | /tasks/ |
+| POST | /tasks/ |
+| GET | /tasks/{id}/ |
+| PUT | /tasks/{id}/ |
+| DELETE | /tasks/{id}/ |
 
-Users and board data:
+### Board and Users
 
-- `GET /kanban-board/`
-- `GET /kanban-board/?project_id={id}`
-- `GET /user-role/`
-- `GET /users/` - organization-scoped users for owners/managers
+| Method | Endpoint |
+|---|---|
+| GET | /kanban-board/ |
+| GET | /user-role/ |
+| GET | /users/ |
 
-## Data Model
+*Note: These endpoints are documented from the project codebase. Some endpoints may require authentication and role-based permissions.*
 
-- Account: custom Django user with email authentication, profile picture, and skills.
-- Organization: workspace owned by an Organization Owner.
-- OrganizationMembership: connects accounts to one organization with owner, manager, or member role.
-- Project: organization-scoped work area with name, description, creation date, optional end date, and project members.
-- ProjectMember: connects organization users to individual projects and stores their per-project member or manager role.
-- Task: title, description, due date, priority, status, project, and assignee.
+## Database Design
 
-## Notes
+The application uses the following main entities:
 
-- Local development uses SQLite.
-- Profile images require media/static configuration in production.
-- Users are currently constrained to one organization membership, while they can belong to multiple projects inside that organization.
+- **User:** Stores user account information, email, username, profile picture, and skills.
+- **Organization:** Stores workspace information and its owner.
+- **OrganizationMembership:** Connects users to organizations with specific roles.
+- **Project:** Stores project information, descriptions, and deadlines.
+- **ProjectMember:** Manages project-level member assignments and roles.
+- **Task:** Stores task details, priority, status, deadline, and assigned user.
+
+## Future Enhancements
+
+- Cloud deployment and hosting.
+- Email notifications for task assignments and deadlines.
+- Real-time team collaboration.
+- Advanced project analytics and reporting.
+- File attachments for tasks.
+- Integration with external productivity tools.
+
+## Project Attribution
+
+This repository is based on the original FlowTrack project by **carnosys**.
+
+Original Repository:
+https://github.com/carnosys/FlowTrack
+
+This copy is maintained for learning, exploration, and further development. Any additional customizations and contributions will be documented as they are implemented.
+
+---
+
+**FlowTrack – Organize Work. Track Progress. Collaborate Better.**
