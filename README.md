@@ -291,15 +291,5 @@ The application uses the following main entities:
 - File attachments for tasks.
 - Integration with external productivity tools.
 
-## Project Attribution
-
-This repository is based on the original FlowTrack project by **carnosys**.
-
-Original Repository:
-https://github.com/carnosys/FlowTrack
-
-This copy is maintained for learning, exploration, and further development. Any additional customizations and contributions will be documented as they are implemented.
-
----
 
 **FlowTrack – Organize Work. Track Progress. Collaborate Better.**
